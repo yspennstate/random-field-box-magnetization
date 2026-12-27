@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,graphicx,caption}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{mathtools}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\captionsetup{hypcap=false,font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\J}{\mathcal J}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\atdef}[1]{\phantomsection\label{d:#1}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{3em}
+\title{Uniform boundary estimates for the random-f\kern0pt ield vector model}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound the root mean square of the largest box magnetization over all boundary conditions in dimensions two and three. The decay exponents are $(3-\sqrt5)/2$ and $(5-\sqrt{17})/4$. The estimates include ground configurations and a range of uniform fields that grows relative to the inverse side length.
+\end{abstract}
+\section{Introduction}\label{sec:s1}
+How much magnetization can a boundary chosen after observing the disorder induce? Dario, Harel and Peled \cite[Theorem 4, (3.5)]{DHP} bound the mean supremum by powers with exponents $1/6$ and $1/10$ for fields at most $L^{-1}$. We use a twist in a free box and estimate its field cost recursively on smaller cubes. A common difference quotient then controls every boundary.
+
+\leavevmode\phantomsection\label{def:r0}%
+Let $d=2,3$, $n\ge2$, $Q_L=[-L,L]^d\cap\Z^d$, $N=|Q_L|$. Spins $\sigma_x$ are unit vectors in $\R^n$ with uniform reference measure. The Hamiltonian is
+\[
+ \sum_{xy}\Psi(\sigma_x,\sigma_y)-\sum_x(\lambda\eta_x+h)\cdot\sigma_x .
+\]
+The first sum counts nearest-neighbor bonds once, including exterior bonds for fixed boundary spins. The potential is $C^2$ and orthogonally invariant, the fields $\eta_x$ are independent standard Gaussian vectors, $\lambda>0$ and $h$ is constant.
+
+\leavevmode\phantomsection\label{def:r2}%
+For boundary $\tau$ let $M^\tau=N^{-1}\sum_x\avg{\sigma_x}$ at inverse temperature $\beta>0$, and $S_L=\sup_\tau |M^\tau|$. At infinity take the supremum over all minimizing configurations too. Compactness and continuity give measurability (the ground-state graph is closed).
+\leavevmode\phantomsection\label{def:r3}%
+Write $\E$ for disorder expectation, $\avg{\cdot}$ for Gibbs expectation, $Z$ for the partition function and $F=\beta^{-1}\log Z$ with the maximum negative energy as its zero-temperature limit.
+
+\leavevmode\phantomsection\label{def:r4}%
+We use $S_r$ for the same supremum on a translated cube of radius $r$ and the superscript $ {}^{\rm free}$ when exterior bonds are omitted. We write $\|Y\|_2=(\E|Y|^2)^{1/2}$ for the disorder norm and $\|\Psi\|_\infty$ for the maximum of $|\Psi|$ over all spin pairs.
+
+\leavevmode\phantomsection\label{def:r8}%
+In the estimates below $C_0,C_1,C_2,C_3$ denote auxiliary constants independent of the constant $C$ in the theorem.
+
+\begin{theorem}
+\leavevmode\phantomsection\label{def:r9}%
+Put $b=(4-d)/2$, $\alpha=(b+2-\sqrt{b^2+4})/2$. For $|h|\le L^{-(1-\alpha)}$,
+$\|S_L\|_2\le C L^{-\alpha}$, with $C$ depending only on $n,d,\Psi,\lambda$.
+\end{theorem}
+\section{A conditional twist}\label{sec:s2}
+
+\leavevmode\phantomsection\label{def:r10}%
+In the free box fix a coordinate plane with projection $P$. Rotate disorder sitewise by angles $\theta_x$ equal to $\pi$ on a cube $A$. Let $K$ bound the second angular derivative of $\Psi$ in its second argument. Changing spin variables in both rotated partition functions, applying Jensen and averaging the two signs gives
+\[
+ F(\eta)-\tfrac12(F(R_\theta\eta)+F(R_{-\theta}\eta))
+ \le \tfrac K2\sum_{xy}(\theta_x-\theta_y)^2+
+ \sum_x(1-\cos\theta_x)Ph\cdot\avg{\sigma_x}.
+\]
+Indeed the first-order interaction changes cancel and the average rotated field loses precisely its projected cosine deficit. A trial ground configuration gives the same inequality at infinity.
+
+\leavevmode\phantomsection\label{def:conditioning}%
+Condition on $X=\eta|_A$ and write $\Phi(X)=\E[F\mid X]$ and $g=\Phi(X)-\Phi(R_\pi X)$. Outside rotations preserve conditional law.
+\leavevmode\phantomsection\label{def:r13}%
+If $D(X)\ge0$ bounds the conditional right side, applying the estimate also at $R_\pi X$ gives $\E g^2\le2\E D^2$.
+
+\leavevmode\phantomsection\label{def:r14}%
+For $m_x=\E\avg{\sigma_x}$, integration by parts in each inner plane coordinate gives $\E[g PX_x]=2\lambda Pm_x$. Indeed $F$ is convex Lipschitz and has disorder gradient $\lambda\avg{\sigma}$ almost everywhere, including at zero temperature since all maximizers give subgradients. The chain rule gives the opposite sign on the rotated term. Orthonormality of the Gaussian coordinates yields
+\[
+ 4\lambda^2\sum_{x\in A}|Pm_x|^2\le2\E D^2 .
+\]
+\section{Closing the induction}\label{sec:s3}
+
+\leavevmode\phantomsection\label{def:r15}%
+Assume the theorem at all smaller radii with constant $C$. Set $t=L^{-(1-\alpha)}$, $\gamma=1/(2-\alpha)$ and $\ell=\lfloor(\kappa t)^{-\gamma}\rfloor$ for a large fixed $\kappa$.
+\leavevmode\phantomsection\label{def:r16}%
+Use a field $h'$ of norm at most $2t$. Take $A=Q_\ell(z)$ centered at $z$ with $Q_{2\ell}(z)\subset Q_L$. Decrease the angle linearly in sup distance to zero at radius $2\ell$. The first cost is $O(K\ell^{d-2})$.
+
+\leavevmode\phantomsection\label{def:r17}%
+The radial weight $1-\cos\theta$ is the sum of cube indicators with coefficients $c_r$ given by successive decreases, nonnegative with sum two for $\ell\le r<2\ell$. Conditioning on exterior spins bounds each cube average in norm by its own $S_r$, also for ground states by local minimality. Since $2t\le(2\ell)^{-(1-\alpha)}$ for large $L$, conditional Jensen and the triangle inequality give
+\[
+ \|D\|_2\le C_0K\ell^{d-2}+2|h'|\,|Q_{2\ell}|C\ell^{-\alpha}.
+\]
+Sum over planes covering the coordinates. The root mean square of $m_x$ on $A$ is bounded by
+$C_1\ell^{-b}(K+2C/\kappa)$ since $t\ell^{2-\alpha}\le1/\kappa$.
+
+Tile by translates of $A$ and discard those failing the double-cube condition. The discarded fraction is at most $3d\ell/L$. Using $b\gamma(1-\alpha)=\alpha$ and $\gamma(1-\alpha)-1\le-\alpha$, we obtain
+\[
+ |\E M^{\rm free}(h')|\le
+ [C_2K\kappa^{b\gamma}+2C_2 C\kappa^{b\gamma-1}+3d]L^{-\alpha}.
+\]
+Here $C_1,C_2$ are independent of the inductive constant. Since $b\gamma<1$, fix $\kappa$ so the coefficient of $C$ is at most $1/(8n)$.
+
+
+\leavevmode\phantomsection\label{def:r18}%
+For each signed coordinate direction $e$, convexity gives simultaneously for every boundary
+\[
+ M^\tau(h)\cdot e\le Y+2d\|\Psi\|_\infty/(tL),\qquad
+ Y=\frac{F^{\rm free}(h+te)-F^{\rm free}(h)}{Nt}.
+\]
+The error counts the boundary bonds twice. Integrating the preceding free estimate along the segment controls $|\E Y|$. The Lipschitz constant of $Y$ in disorder is at most $2\lambda/(t\sqrt N)\le\lambda L^{-\alpha}$, so Gaussian Poincaré bounds its standard deviation by the same quantity.
+
+Sum the positive parts of these common upper bounds over the $2n$ directions. This gives $\|S_L\|_2\le(C_3+C/4)L^{-\alpha}$ with $C_3$ independent of $C$. Increase $C$ to absorb this bound and cover the finitely many small radii using $S_L\le1$.
+\section{Open problems}\label{sec:s4}
+Is the exponent optimal at zero field? Can the argument control the influence of the boundary on a single spin without spatial averaging?
+
+\section*{Code and data availability}
+\par\begingroup\raggedright The source of this paper and the program \texttt{code/check.py} are at \url{https://github.com/yspennstate/random-field-box-magnetization}. No data set is used. The accompanying script \texttt{code/check.py} checks the decay exponents and a discrete two-site twist. The proofs do not depend on it. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo,Atlas}.\par\endgroup
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+Claude (Anthropic) contributed the mathematical arguments and the first draft. OpenAI Codex re-derived the main argument, checked the references and prepared the final text. The proofs have no formal certification.
+
+The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{DHP} P. Dario, M. Harel and R. Peled. Quantitative disorder effects in low-dimensional spin systems. \arx{2101.01711}.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{Atlas} Y. Shmalo, \emph{Math Brain research atlas}. \url{https://yspennstate.github.io/math-brain/}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{sec:notation}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.245\linewidth}>{\raggedright\arraybackslash}p{.505\linewidth}cc@{}}
+\toprule
+Symbol or convention & Meaning & Section & Definition\\
+\midrule
+\endhead
+$d,n,Q_L,N$ & Dimension, spin dimension, cube and volume. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \mbox{\hyperref[def:r0]{p.~\pageref*{def:r0}}}\\[4pt]
+$\sigma,\Psi,\eta,\lambda,h$ & Spins, potential, disorder, disorder strength and field. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \mbox{\hyperref[def:r0]{p.~\pageref*{def:r0}}}\\[4pt]
+$\beta,\tau,M^\tau,S_L$ & Inverse temperature, boundary, average spin and boundary supremum. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \mbox{\hyperref[def:r2]{p.~\pageref*{def:r2}}}\\[4pt]
+$\E,\avg{\cdot},F,Z$ & Disorder mean, Gibbs mean, scaled log partition function and partition function. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \mbox{\hyperref[def:r3]{p.~\pageref*{def:r3}}}\\[4pt]
+$S_r$ & Boundary supremum on a cube of radius $r$. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \mbox{\hyperref[def:r4]{p.~\pageref*{def:r4}}}\\[4pt]
+$\lVert\cdot\rVert_2$ & Root mean square over disorder. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \mbox{\hyperref[def:r4]{p.~\pageref*{def:r4}}}\\[4pt]
+$\lVert\Psi\rVert_\infty$ & Supremum of the absolute bond potential. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \mbox{\hyperref[def:r4]{p.~\pageref*{def:r4}}}\\[4pt]
+${}^{\text{\footnotesize free}}$ & Superscript for omission of exterior bonds. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \mbox{\hyperref[def:r4]{p.~\pageref*{def:r4}}}\\[4pt]
+$C_0,C_1,C_2,C_3$ & Auxiliary constants independent of the induction constant. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \mbox{\hyperref[def:r8]{p.~\pageref*{def:r8}}}\\[4pt]
+$b,\alpha,C$ & Dimensional exponent, decay exponent and uniform constant. & \hyperref[sec:s1]{\S\ref*{sec:s1}} & \mbox{\hyperref[def:r9]{p.~\pageref*{def:r9}}}\\[4pt]
+$P,R_\theta,\theta,K$ & Plane projection, rotation, angles and curvature bound. & \hyperref[sec:s2]{\S\ref*{sec:s2}} & \mbox{\hyperref[def:r10]{p.~\pageref*{def:r10}}}\\[4pt]
+$A$ & Inner cube. & \hyperref[sec:s2]{\S\ref*{sec:s2}} & \mbox{\hyperref[def:r10]{p.~\pageref*{def:r10}}}\\[4pt]
+$X,\Phi,g$ & Inner disorder, conditional pressure and odd difference. & \hyperref[sec:s2]{\S\ref*{sec:s2}} & \mbox{\hyperref[def:conditioning]{p.~\pageref*{def:conditioning}}}\\[4pt]
+$D$ & Conditional upper bound for the twist cost. & \hyperref[sec:s2]{\S\ref*{sec:s2}} & \mbox{\hyperref[def:r13]{p.~\pageref*{def:r13}}}\\[4pt]
+$m_x$ & Disorder average of the mean spin. & \hyperref[sec:s2]{\S\ref*{sec:s2}} & \mbox{\hyperref[def:r14]{p.~\pageref*{def:r14}}}\\[4pt]
+$t,\gamma,\kappa,\ell$ & Field step, scale exponent, tuning constant and inner radius. & \hyperref[sec:s3]{\S\ref*{sec:s3}} & \mbox{\hyperref[def:r15]{p.~\pageref*{def:r15}}}\\[4pt]
+$h',z$ & Shifted field and cube center. & \hyperref[sec:s3]{\S\ref*{sec:s3}} & \mbox{\hyperref[def:r16]{p.~\pageref*{def:r16}}}\\[4pt]
+$c_r$ & Layer weights. & \hyperref[sec:s3]{\S\ref*{sec:s3}} & \mbox{\hyperref[def:r17]{p.~\pageref*{def:r17}}}\\[4pt]
+$e,Y$ & Signed coordinate direction and free difference quotient. & \hyperref[sec:s3]{\S\ref*{sec:s3}} & \mbox{\hyperref[def:r18]{p.~\pageref*{def:r18}}}\\[4pt]
+\bottomrule
+\end{longtable}
+\end{document}
